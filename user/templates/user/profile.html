@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Profil - Electro</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    {%include 'components/_style.html'%}
+</head>
+<body>
+    {%include 'components/_spinner_start.html'%}
+    {%include 'components/_topbar.html'%}
+    {%include 'components/_navbar.html'%}
+
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-primary py-3">
+        <div class="container px-lg-5">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-6">
+                    <h4 class="text-white mb-0">Mening profilim</h4>
+                </div>
+                <div class="col-lg-6 text-end">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-end mb-0">
+                            <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-white">Bosh sahifa</a></li>
+                            <li class="breadcrumb-item text-white active">Profil</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Profile Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row g-4">
+
+                <!-- Chap: Avatar va ma'lumot -->
+                <div class="col-lg-4">
+                    <div class="bg-light rounded p-4 text-center">
+                        <!-- Avatar -->
+                        <div class="mb-3">
+                            {% if profile.avatar %}
+                                <img src="{{ profile.avatar.url }}" alt="Avatar"
+                                    class="rounded-circle border border-3 border-primary"
+                                    style="width:120px; height:120px; object-fit:cover;">
+                            {% else %}
+                                <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center mx-auto border border-3 border-secondary"
+                                    style="width:120px; height:120px;">
+                                    <i class="fas fa-user fa-3x text-white"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <h5 class="fw-bold mb-1">
+                            {% if request.user.first_name %}
+                                {{ request.user.first_name }} {{ request.user.last_name }}
+                            {% else %}
+                                {{ request.user.username }}
+                            {% endif %}
+                        </h5>
+                        <p class="text-muted small mb-3">{{ request.user.email|default:"Email kiritilmagan" }}</p>
+
+                        <hr>
+
+                        <div class="text-start">
+                            {% if profile.phone %}
+                            <p class="mb-2"><i class="fas fa-phone text-primary me-2"></i>{{ profile.phone }}</p>
+                            {% endif %}
+                            {% if profile.address %}
+                            <p class="mb-2"><i class="fas fa-map-marker-alt text-primary me-2"></i>{{ profile.address }}</p>
+                            {% endif %}
+                            {% if profile.bio %}
+                            <p class="mb-0 text-muted small"><i class="fas fa-info-circle text-primary me-2"></i>{{ profile.bio }}</p>
+                            {% endif %}
+                        </div>
+
+                        <hr>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-sign-out-alt me-2"></i>Chiqish
+                        </a>
+                    </div>
+                </div>
+
+                <!-- O'ng: Tahrirlash formasi -->
+                <div class="col-lg-8">
+                    <div class="bg-light rounded p-4">
+                        <h5 class="fw-bold mb-4"><i class="fas fa-edit text-primary me-2"></i>Profilni tahrirlash</h5>
+
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="row g-3">
+
+                                <!-- Ism -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Ism</label>
+                                    <input type="text" name="first_name"
+                                        class="form-control py-3"
+                                        value="{{ form.first_name.value|default:'' }}"
+                                        placeholder="Ismingiz">
+                                </div>
+
+                                <!-- Familiya -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Familiya</label>
+                                    <input type="text" name="last_name"
+                                        class="form-control py-3"
+                                        value="{{ form.last_name.value|default:'' }}"
+                                        placeholder="Familiyangiz">
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" name="email"
+                                        class="form-control py-3 {% if form.email.errors %}is-invalid{% endif %}"
+                                        value="{{ form.email.value|default:'' }}"
+                                        placeholder="Email manzilingiz">
+                                    {% for error in form.email.errors %}
+                                        <div class="invalid-feedback">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- Telefon -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Telefon raqam</label>
+                                    <input type="text" name="phone"
+                                        class="form-control py-3"
+                                        value="{{ form.phone.value|default:'' }}"
+                                        placeholder="+998 90 000 00 00">
+                                </div>
+
+                                <!-- Manzil -->
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Manzil</label>
+                                    <input type="text" name="address"
+                                        class="form-control py-3"
+                                        value="{{ form.address.value|default:'' }}"
+                                        placeholder="Shahringiz, ko'changiz">
+                                </div>
+
+                                <!-- Bio -->
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">O'zingiz haqingizda</label>
+                                    <textarea name="bio" class="form-control" rows="3"
+                                        placeholder="Qisqacha ma'lumot...">{{ form.bio.value|default:'' }}</textarea>
+                                </div>
+
+                                <!-- Avatar -->
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Profil rasmi</label>
+                                    <input type="file" name="avatar"
+                                        class="form-control py-3" accept="image/*">
+                                    {% if profile.avatar %}
+                                    <div class="form-text">Hozirgi rasm: <a href="{{ profile.avatar.url }}" target="_blank">ko'rish</a></div>
+                                    {% endif %}
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary py-3 px-5 fw-bold">
+                                    <i class="fas fa-save me-2"></i>Saqlash
+                                </button>
+                                <a href="{% url 'index' %}" class="btn btn-outline-secondary py-3 px-4 ms-2">
+                                    Bekor qilish
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Profile End -->
+
+    {%include 'layout/_footer.html' %}
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+</body>
+</html>
