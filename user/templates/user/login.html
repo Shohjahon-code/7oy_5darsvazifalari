@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Kirish - Electro</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    {%include 'components/_style.html'%}
+</head>
+<body>
+    {%include 'components/_spinner_start.html'%}
+    {%include 'components/_topbar.html'%}
+    {%include 'components/_navbar.html'%}
+
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-primary py-3">
+        <div class="container px-lg-5">
+            <div class="row g-0 align-items-center">
+                <div class="col-lg-6">
+                    <h4 class="text-white mb-0">Tizimga kirish</h4>
+                </div>
+                <div class="col-lg-6 text-end">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-end mb-0">
+                            <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-white">Bosh sahifa</a></li>
+                            <li class="breadcrumb-item text-white active">Login</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Login Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-5">
+                    <div class="bg-light rounded p-5">
+                        <h4 class="fw-bold mb-4 text-center">
+                            <i class="fas fa-sign-in-alt text-primary me-2"></i>Tizimga kirish
+                        </h4>
+
+                        {% if messages %}
+                            {% for message in messages %}
+                            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <form method="POST" action="{% url 'login' %}">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="id_username" class="form-label fw-semibold">Foydalanuvchi nomi</label>
+                                <input type="text" name="username" id="id_username"
+                                    class="form-control py-3 {% if form.username.errors %}is-invalid{% endif %}"
+                                    value="{{ form.username.value|default:'' }}"
+                                    placeholder="Username kiriting" autofocus required>
+                                {% for error in form.username.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="id_password" class="form-label fw-semibold">Parol</label>
+                                <input type="password" name="password" id="id_password"
+                                    class="form-control py-3 {% if form.password.errors %}is-invalid{% endif %}"
+                                    placeholder="Parol kiriting" required>
+                                {% for error in form.password.errors %}
+                                    <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary py-3 w-100 fw-bold">
+                                <i class="fas fa-sign-in-alt me-2"></i>Kirish
+                            </button>
+                        </form>
+
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <span class="text-muted">Hisobingiz yo'qmi?</span>
+                            <a href="{% url 'register' %}" class="text-primary fw-bold ms-1">Ro'yxatdan o'tish</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Login End -->
+
+    {%include 'layout/_footer.html' %}
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+</body>
+</html>
