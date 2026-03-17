@@ -18,9 +18,3 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ('avatar', 'phone', 'address', 'bio')
-        labels = {
-            'avatar': 'Profil rasmi',
-            'phone': 'Telefon raqam',
-            'address': 'Manzil',
-            'bio': 'O\'zingiz haqingizda',
-        }

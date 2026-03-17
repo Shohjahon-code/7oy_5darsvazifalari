@@ -14,9 +14,4 @@ class Profile(models.Model):
     bio = models.TextField(blank=True)
 
     def __str__(self):
-        return f"{self.user.username} - Profile"
-
-    def get_avatar(self):
-        if self.avatar:
-            return self.avatar.url
-        return None
+        return f"{self.user.username}"
